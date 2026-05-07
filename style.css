@@ -1,0 +1,512 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: "Montserrat", sans-serif;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+body{
+    display: flex;
+
+    width: 100%;
+    min-height: 100vh;
+
+    top: 0;
+    background-color: black;
+    background-image: url(imagens/bg-jeru.webp); 
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;    
+
+    background-position: center center;
+    
+}
+
+
+/* configs da nav*/
+.centralizar-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    z-index: 1000;
+    width: 100%;
+    padding: 17px 0; 
+    background-color: black;
+    top: 0;
+}
+
+.centralizar-nav::before, .centralizar-nav::after {
+    content: none;
+}
+
+
+.logo {
+    width: 60px;
+    height: 60px;
+    position: absolute; 
+    left: 5%;
+}
+
+.nav-bar {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    margin: 0 auto; 
+}
+
+.nav-opcoes{
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+
+}
+
+.nav-link{
+    text-decoration: none;
+    font-size: 1.1rem;
+    color: rgb(255, 255, 255);
+    font-weight: 450;
+    position: relative;
+    padding: 0.5rem;
+    font-size: 1.2rem;
+
+    transition: all ease-in-out 0.2s;
+}
+
+.nav-link::before{
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #ff5100, #e6b000, #ff5100);
+
+    transition: all ease-in-out 0.2s;
+}
+
+.nav-link:hover::before{
+    width: 100%;
+}
+
+/* Esconde o ícone de 3 traços no Desktop */
+.menu-mobile-icon {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.traco {
+    width: 25px;
+    height: 3px;
+    background-color: white;
+}
+
+.btn-matricula {
+    position: absolute; 
+    right: 5%;
+    width: auto; 
+    min-width: 150px;
+    padding: 13px 20px;
+    background-color: rgb(255, 81, 0);
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: rgb(0, 0, 0);
+    transition: all ease-in-out 0.2s;
+}
+
+.btn-matricula:hover{
+    transform:scale(1.1);
+
+    -webkit-box-shadow: 0px 0px 10px 0px rgb(253, 38, 0);
+    -moz-box-shadow: 0px 0px 10px 0px rgb(253, 38, 0);
+    box-shadow: 0px 0px 10px 0px rgb(253, 38, 0);
+
+    color: rgb(255, 255, 255);
+
+    cursor: pointer;
+}
+
+
+/* configs dos textos inicio*/
+
+
+.conteudo-inicio{
+    width: 40%;
+    height: auto;
+
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+
+    padding-top: 9rem;
+
+    margin-left: 7%;
+}
+
+.titulo{
+    color: #ff4800;
+    font-size: 100px;
+    font-family: "Montserrat", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 750;
+    font-style: normal;
+
+    letter-spacing: 4px;
+    
+    margin-bottom: 0.3rem;
+}
+
+.subtitulo{
+    color: white;
+    font-size: 20px;
+    letter-spacing: 9px;
+    font-optical-sizing: auto;
+
+    font-style: normal;
+    font-weight: 600;
+    padding-left: 10px;
+
+    margin-bottom: 2.5rem;
+}   
+
+.textinho{
+    color: white;
+    font-size: 20px;
+    letter-spacing: 2px;
+    font-optical-sizing: auto;
+
+    font-style: normal;
+    font-weight: 450;
+    padding-left: 10px;
+    line-height: 1.5;
+   
+
+}
+
+.btn-saiba{
+    width: 14vw;
+    height: 8vh;
+    padding: 13px;
+
+    background-color: rgb(255, 81, 0);
+    border: 1px solid black;
+
+    border-radius: 7px;
+
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    margin-top: 5rem;
+
+    transition: all ease-in-out 0.3s;
+
+    margin-left: 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    text-decoration: none;
+    color: black;
+
+}
+
+.btn-saiba:hover{
+    transform: scale(1.05);
+    background-color: #e24800;
+    box-shadow: 0px 0px 20px rgba(255, 81, 0, 0.4);
+
+    cursor: pointer;
+
+}
+
+
+
+/* ================================= ANIMAÇÕES DE ENTRADA ================================= */
+
+/* Keyframes para Fade In */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px); /* Pequeno deslocamento para simular um surgimento */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Keyframes para Slide Up */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Keyframes para Slide Right */
+@keyframes slideLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+/* Classes para aplicar as animações */
+.animate-fade-in {
+    animation: fadeIn 1s ease-out forwards; /* 1s de duração, suave, mantém o estado final */
+    opacity: 0; /* Começa invisível para a animação */
+}
+
+.animate-slide-up {
+    animation: slideUp 0.8s ease-out forwards;
+    opacity: 0;
+}
+
+.animate-slide-Left {
+    animation: slideLeft 0.9s ease-out forwards;
+    opacity: 0;
+}
+
+/* ================================= RESPONSIVIDADE: TABLET ================================= */
+
+@media screen and (min-width: 768px) and (max-width: 1234px) {
+    
+    body {
+        /* Trocando o Wallpaper para a versão Tablet */
+        background-image: url(imagens/bg-tablets-inicio.png); 
+        background-position: center;
+    }
+
+    /* Ajuste da Navegação */
+    .nav-bar {
+        gap: 1.5rem; /* Diminui o espaço entre os links para caber tudo */
+    }
+
+    .nav-link {
+        font-size: 1rem;
+    }
+
+    .logo {
+        width: 50px;
+        height: 50px;
+        left: 3%; /* Aproxima um pouco da borda */
+    }
+
+    .btn-matricula {
+        min-width: 120px;
+        padding: 10px 15px;
+        font-size: 0.8rem;
+        right: 3%;
+    }
+
+    /* Ajuste do Conteúdo Principal */
+    .conteudo-inicio {
+        width: 80%; /* No tablet, o texto precisa de mais largura */
+        margin-left: 5%;
+        padding-top: 12rem; /* Aumenta o topo para não bater na nav fixa */
+    }
+
+    .titulo {
+        font-size: 70px; /* Diminui o título para não quebrar feio */
+    }
+
+    .subtitulo {
+        font-size: 16px;
+        letter-spacing: 5px;
+        margin-bottom: 2rem;
+    }
+
+    .textinho {
+        font-size: 18px;
+        width: 100%; /* Garante que o texto ocupe a largura do container */
+    }
+
+    .btn-saiba {
+        width: 200px; /* Largura fixa em px é melhor que vw em tablets */
+        height: 60px;
+        margin-top: 3rem;
+    }
+}
+
+/* MOBILE */
+
+@media screen and (max-width: 767px) {
+    /* Faz o ícone aparecer */
+    .menu-mobile-icon {
+        display: flex;
+        position: absolute;
+        right: 7%;
+        z-index: 1100;
+    }
+
+    /* Transforma a lista em um menu lateral escondido */
+    .nav-bar {
+        position: fixed;
+        top: 0;
+        right: -100%; /* Escondido à direita */
+        width: 70%;
+        height: 100vh;
+        background-color: rgba(0, 0, 0, 0.98);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+        transition: 0.4s ease-in-out;
+        z-index: 1050;
+    }
+
+    /* Classe que o JavaScript vai aplicar para abrir o menu */
+    .nav-bar.menu-aberto {
+        right: 0;
+    }
+
+    /* Ajuste para o botão de matrícula não sumir ou atrapalhar */
+    .btn-matricula {
+        display: none; /* Geralmente no mobile colocamos esse botão dentro do menu ou removemos o absolute */
+    }
+}
+
+/* MOBILE COMPLETO (Dentro da Media Query 767px) */
+@media screen and (max-width: 767px) {
+    
+    body {
+        /* Wallpaper Vertical para Celular */
+    background-image: url(imagens/bg-mobile-inicio.jpg); 
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-color: black;
+    background-position: center;   
+    }
+
+    /* Ajustes da Nav e Logo */
+    .logo {
+        width: 45px;
+        height: 45px;
+        left: 5%;
+    }
+
+    .centralizar-nav {
+        padding: 12px 0;
+        height: 7vh;
+    }
+
+    /* Ajuste do Conteúdo Principal */
+    .conteudo-inicio {
+        width: 90%; /* Ocupa quase a tela toda */
+        margin-left: auto;
+        margin-right: auto;
+        padding-top: 3rem; /* Espaço para não bater na nav */
+        text-align: center; /* Centralizar no mobile melhora o design */
+        align-items: center;
+    }
+
+    .titulo {
+        font-size: 35px; /* Redução para não quebrar a tela */
+        line-height: 1.1;
+        letter-spacing: 2px;
+        padding-top: 1.3rem;
+    }
+
+    .subtitulo {
+        font-size: 14px;
+        letter-spacing: 3px;
+        padding-left: 0;
+       
+    }
+
+    .textinho {
+        font-size: 10px;
+        padding-left: 0;
+        line-height: 1.4;
+        text-align: center;
+    }
+
+    /* Botão Saiba Mais no Mobile */
+    .btn-saiba {
+        width: 100%;
+        max-width: 260px; /* Não deixa o botão ficar gigante em celulares largos */
+        height: 55px;
+        font-size: 18px;
+        margin-left: 0; /* Remove o margin do desktop */
+        margin-top: 1rem;
+    }
+
+    /* Ajuste dos itens dentro do Menu Lateral */
+    .nav-opcoes {
+        width: 100%;
+    }
+
+    .nav-link {
+        font-size: 1.5rem; /* Links maiores no mobile facilitam o clique */
+    }
+}
+
+@media screen and (max-width: 767px) {
+    /* ... (seus códigos anteriores do menu continuam aqui) ... */
+
+    .conteudo-inicio {
+        width: 90%;
+        margin-left: auto;
+        margin-right: auto;
+        
+        /* Aumentamos o topo para o conjunto todo descer um pouco, 
+           mas vamos controlar os elementos individualmente abaixo */
+       
+        
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        min-height: 80vh; /* Garante que o conteúdo ocupe a altura da tela */
+    }
+
+    /* SOBE o Título e Subtítulo */
+    .titulo {
+        font-size: 35px;
+        margin-top: 0; 
+        margin-bottom: 5px; /* Deixa o subtítulo bem colado */
+    }
+
+    .subtitulo {
+        font-size: 13px;
+        margin-bottom: 13rem; /* A MÁGICA: esse espaçamento gigante empurra o texto para baixo e abre o buraco no meio */
+    }
+
+    /* DESCE o Texto e o Botão */
+    .textinho {
+        font-size: 10px;
+        line-height: 1.4;
+        margin-bottom: 1rem;
+    }
+
+    .btn-saiba {
+        margin-top: 0; /* O texto já empurrou ele para baixo */
+        width: 50%;
+        height: auto;
+        font-size: 15px;
+                
+    }
+}
